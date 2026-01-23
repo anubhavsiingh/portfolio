@@ -1,0 +1,277 @@
+<div class="container-fluid myproj mt-3">
+    <div class="row ">
+        <div class="col-sm-6 unprfct">
+            <h1 class="d-inline">OAuth Security</h1>
+            <a (click)="back()"><img src="../../../../assets/reply-message.png" class="img-fluid d-inline float-end back-btn"></a>
+            <p class="mt-3">A secure OAuth 2.0 implementation demonstrating the complete authentication flow with a custom backend server.</p>
+            <p>This project showcases best practices in OAuth authentication, including client registration, authorization code flow, and token management.</p>
+            <button type="button" class="btn btn but" data-bs-toggle="modal" data-bs-target="#configureClientModal">
+                Configure Client
+            </button>
+            <button type="button" class="btn btn but" (click)="launchDemo()">
+                Launch Demo
+            </button>
+            <a href="https://github.com" target="_blank" class="btn btn but">View on GitHub</a><br>
+        </div>
+        <div class="col"></div>
+        <div class="col-sm-4 ani-video">
+            <img src="../../../../assets/responsive.png" class="img-fluid">
+        </div>
+        <div class="col"></div>
+    </div>
+
+    <div class="row mt-sm-4">
+        <div class="col-sm cards">
+            <h6>Overview</h6>
+            <div class="row">
+            <div class="col">
+                <ul class="mt-3">
+                    <li>OAuth 2.0 Protocol</li>
+                    <li>Authorization Code Flow</li>
+                    <li>JWT Token Management</li>
+                    <li>PKCE Support</li>
+                    <li>Secure Token Exchange</li>
+                </ul>
+            </div>
+
+        </div>
+            
+        </div>
+        <div class="col-sm cards last-card">
+            <h6>Technologies Used</h6>
+            <ul class="my-3">
+                <li>Angular 12</li>
+                <li>Node.js / Express</li>
+                <li>OAuth 2.0 & JWT</li>
+                <li>TypeScript</li>
+                <li>Client Registration</li>
+            </ul>
+        </div>
+
+        <div class="col-sm"></div>
+    </div>
+
+    <!-- Current Client Info -->
+    <div *ngIf="clientName" class="row mt-sm-4">
+        <div class="col-sm cards">
+            <h6>Current Client Configuration</h6>
+            <div class="client-info mt-3">
+                <div class="credential-item">
+                    <label>Client ID</label>
+                    <div class="credential-row">
+                        <code class="credential-value">{{ clientId }}</code>
+                        <button type="button" class="copy-btn" (click)="copyToClipboard(clientId, 'Client ID')" title="Copy Client ID">
+                            📋
+                        </button>
+                    </div>
+                </div>
+
+                <div class="credential-item">
+                    <label>Client Secret</label>
+                    <div class="credential-row">
+                        <code class="credential-value">{{ clientSecret }}</code>
+                        <button type="button" class="copy-btn" (click)="copyToClipboard(clientSecret, 'Client Secret')" title="Copy Client Secret">
+                            📋
+                        </button>
+                    </div>
+                </div>
+
+                <div class="credential-item">
+                    <label>Client Name</label>
+                    <p>{{ clientName }}</p>
+                </div>
+
+                <div class="credential-item">
+                    <label>Client Type</label>
+                    <p>{{ clientType }}</p>
+                </div>
+
+                <div class="credential-item">
+                    <label>Redirect URI</label>
+                    <p><code>{{ redirectUris }}</code></p>
+                </div>
+
+                <div class="credential-item">
+                    <label>Grant Types</label>
+                    <div class="tags">
+                        <span class="tag" *ngFor="let grant of grantTypes">{{ grant }}</span>
+                    </div>
+                </div>
+
+                <div class="credential-item">
+                    <label>Scopes</label>
+                    <div class="tags">
+                        <span class="tag" *ngFor="let scope of scopes">{{ scope }}</span>
+                    </div>
+                </div>
+
+                <p class="status-custom">✓ Client registered successfully</p>
+            </div>
+        </div>
+        <div class="col-sm"></div>
+    </div>
+</div>
+
+<!-- Configure Client Modal -->
+<div class="modal fade" id="configureClientModal" tabindex="-1" aria-labelledby="configureClientLabel" [attr.aria-hidden]="registrationStatus !== 'success'">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content modal-dark">
+            <div class="modal-header">
+                <h5 class="modal-title" id="configureClientLabel">{{ registrationStatus === 'success' ? 'Client Registered Successfully' : 'Register OAuth Client' }}</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Show form if not registered, show credentials if registered -->
+                <ng-container *ngIf="registrationStatus !== 'success'">
+                    <!-- Client Name -->
+                    <div class="form-group">
+                        <label>Client Name <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            [(ngModel)]="formData.clientName"
+                            placeholder="e.g., My Web App">
+                    </div>
+
+                    <!-- Client Type -->
+                    <div class="form-group">
+                        <label>Client Type <span class="required">*</span></label>
+                        <select class="form-control" [(ngModel)]="formData.clientType">
+                            <option value="">Select Client Type</option>
+                            <option value="PUBLIC">PUBLIC</option>
+                            <option value="CONFIDENTIAL">CONFIDENTIAL</option>
+                        </select>
+                    </div>
+
+                    <!-- Grant Types -->
+                    <div class="form-group">
+                        <label>Grant Types <span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <div class="form-check">
+                                <input 
+                                    class="form-check-input" 
+                                    type="checkbox" 
+                                    id="grantAuthCode"
+                                    [checked]="formData.grantTypes.includes('authorization_code')"
+                                    (change)="toggleGrantType('authorization_code')">
+                                <label class="form-check-label" for="grantAuthCode">
+                                    authorization_code
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input 
+                                    class="form-check-input" 
+                                    type="checkbox" 
+                                    id="grantRefresh"
+                                    [checked]="formData.grantTypes.includes('refresh_token')"
+                                    (change)="toggleGrantType('refresh_token')">
+                                <label class="form-check-label" for="grantRefresh">
+                                    refresh_token
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input 
+                                    class="form-check-input" 
+                                    type="checkbox" 
+                                    id="grantPassword"
+                                    [checked]="formData.grantTypes.includes('password')"
+                                    (change)="toggleGrantType('password')">
+                                <label class="form-check-label" for="grantPassword">
+                                    password
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scopes -->
+                    <div class="form-group">
+                        <label>Scopes <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            [(ngModel)]="scopesInput"
+                            placeholder="read:users, write:posts">
+                        <small class="form-text">Comma-separated list of scopes</small>
+                    </div>
+
+                    <!-- Redirect URIs -->
+                    <div class="form-group">
+                        <label>Redirect URIs <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            [(ngModel)]="redirectUrisInput"
+                            placeholder="http://localhost:3000/callback">
+                        <small class="form-text">Comma-separated list of redirect URIs</small>
+                    </div>
+
+                    <!-- Status Message -->
+                    <div *ngIf="registrationMessage" [ngClass]="{'alert-success': registrationStatus === 'success', 'alert-warning': registrationStatus === 'error'}" class="alert mt-3">
+                        {{ registrationMessage }}
+                    </div>
+                </ng-container>
+
+                <!-- Show credentials after successful registration -->
+                <ng-container *ngIf="registrationStatus === 'success'">
+                    <div class="client-info">
+                        <div class="credential-item">
+                            <label>Client ID</label>
+                            <div class="credential-row">
+                                <code class="credential-value">{{ clientId }}</code>
+                                <button type="button" class="copy-btn" (click)="copyToClipboard(clientId, 'Client ID')" title="Copy Client ID">
+                                    📋
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="credential-item">
+                            <label>Client Secret</label>
+                            <div class="credential-row">
+                                <code class="credential-value">{{ clientSecret }}</code>
+                                <button type="button" class="copy-btn" (click)="copyToClipboard(clientSecret, 'Client Secret')" title="Copy Client Secret">
+                                    📋
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="credential-item">
+                            <label>Client Name</label>
+                            <p>{{ clientName }}</p>
+                        </div>
+
+                        <div class="credential-item">
+                            <label>Client Type</label>
+                            <p>{{ clientType }}</p>
+                        </div>
+
+                        <div class="credential-item">
+                            <label>Redirect URI</label>
+                            <p><code>{{ redirectUris }}</code></p>
+                        </div>
+
+                        <div class="credential-item">
+                            <label>Grant Types</label>
+                            <div class="tags">
+                                <span class="tag" *ngFor="let grant of grantTypes">{{ grant }}</span>
+                            </div>
+                        </div>
+
+                        <div class="credential-item">
+                            <label>Scopes</label>
+                            <div class="tags">
+                                <span class="tag" *ngFor="let scope of scopes">{{ scope }}</span>
+                            </div>
+                        </div>
+
+                        <p class="status-custom mt-3">✓ Client registered successfully</p>
+                    </div>
+                </ng-container>
+            </div>
+            <div class="modal-footer">
+                
+                <button type="button" class="btn but" (click)="registerClient()" *ngIf="registrationStatus !== 'success'">Register Client</button>
+            </div>
+        </div>
+    </div>
+</div>
+
