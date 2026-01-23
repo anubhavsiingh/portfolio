@@ -41,6 +41,10 @@
       background-color: rgb(255, 235, 145);
   }
 
+  .c4{
+      background-color: rgb(216, 234, 255);
+  }
+
   .work .card:hover {
     height : 350px;
   }
@@ -90,6 +94,13 @@
               rgb(179, 196, 253),
               rgba(250, 225, 235, 0.781));
 }
+
+.wh4{
+    background: linear-gradient(130deg,
+              rgb(147, 197, 253),
+              rgba(191, 219, 254, 0.9));
+}
+
 .work-heading:hover{
     transform: scale(1.1);
     box-shadow: rgba(0, 0, 0, 0.24) 0px 8px 9px;

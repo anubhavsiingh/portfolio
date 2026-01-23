@@ -22,5 +22,8 @@ export class WorkComponent implements OnInit {
   mywork3():void{
     this.router.navigate(['work/portfolio']);
   }
+  mywork4():void{
+    this.router.navigate(['work/oauth-security']);
+  }
 
 }

@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -15,6 +17,7 @@ import { PhoneHeaderComponent } from './components/phone-header/phone-header.com
 import { StoryComponent } from './components/story/story.component';
 import { PortfolioComponent } from './components/projects/portfolio/portfolio.component';
 import { SentimentAnalysisComponent } from './components/projects/sentiment-analysis/sentiment-analysis.component';
+import { OauthSecurityComponent } from './components/projects/oauth-security/oauth-security.component';
 
 @NgModule({
   declarations: [
@@ -29,12 +32,15 @@ import { SentimentAnalysisComponent } from './components/projects/sentiment-anal
     PhoneHeaderComponent,
     StoryComponent,
     PortfolioComponent,
-    SentimentAnalysisComponent
+    SentimentAnalysisComponent,
+    OauthSecurityComponent
   ],
   imports: [
     BrowserModule,
+    CommonModule,
     AppRoutingModule,
-    FormsModule
+    FormsModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

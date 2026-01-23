@@ -6,6 +6,7 @@ import { HomeComponent } from './components/home/home.component';
 import { MyprojectComponent } from './components/projects/myproject/myproject.component';
 import { PortfolioComponent } from './components/projects/portfolio/portfolio.component';
 import { SentimentAnalysisComponent } from './components/projects/sentiment-analysis/sentiment-analysis.component';
+import { OauthSecurityComponent } from './components/projects/oauth-security/oauth-security.component';
 import { StoryComponent } from './components/story/story.component';
 import { WorkComponent } from './components/work/work.component';
 
@@ -45,6 +46,10 @@ const routes: Routes = [
   {
     path:'work/sentiment-analysis',
     component:SentimentAnalysisComponent
+  },
+  {
+    path:'work/oauth-security',
+    component:OauthSecurityComponent
   }
 ];
 
